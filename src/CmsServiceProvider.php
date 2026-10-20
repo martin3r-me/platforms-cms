@@ -33,7 +33,7 @@ class CmsServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/cms.php', 'cms');
 
         // Modul-Registrierung (nach mergeConfigFrom), wenn Module-Tabelle existiert
-        if (Schema::hasTable('modules')) {
+        if (PlatformCore::modulesTableExists()) {
             PlatformCore::registerModule([
                 'key'        => 'cms',
                 'title'      => 'CMS',
